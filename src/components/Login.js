@@ -31,21 +31,32 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label>
-          Email:
-          <input value={email} name="email" onChange={onChange} />
-        </label>
-      </div>
-      <div>
-        <label>
-          Password:
-          <input value={password} name="password" type="password" onChange={onChange}/>
-        </label>
-      </div>
-      <button>Submit</button>
-    </form>
+      <div class="container">
+        <div class="row">
+          <div class="col-6 mx-auto">
+            <div class="card py-4">
+              <h3 class="text-center py-2">Login</h3>
+              <form class="mx-auto" onSubmit={handleSubmit}>
+                <div>
+                  <label>
+                    Email: 
+                    <input value={email} name="email" onChange={onChange} />
+                  </label>
+                </div>
+                <div>
+                  <label>
+                    Password: 
+                     <input value={password} name="password" type="password" onChange={onChange}/>
+                  </label>
+                </div>
+                <div class="text-center py-2">
+                   <button class="btn btn-primary">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+    </div>
   );
 };
 

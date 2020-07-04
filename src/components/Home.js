@@ -2,7 +2,15 @@ import React from 'react';
 
 const Home = () => {
   return (
-    <div><h2>Hola Mundo!</h2></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-6 mx-auto">
+          <div class="card py-4 text-center">
+             <h2>Mood Tracker</h2>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
