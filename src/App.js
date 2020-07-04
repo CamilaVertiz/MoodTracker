@@ -1,12 +1,11 @@
-import React from 'react';
-import Login from './components/Login'
+import React from 'react'
 import { Link } from 'react-router-dom'
-
 
 function App() {
   return (
     <div className="App">
-      <nav>
+      <nav>        
+        <Link to="/">Home</Link>
         <Link to="/profile">Profile</Link>
         <Link to="/login">Login</Link>
       </nav>    
