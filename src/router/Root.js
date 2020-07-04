@@ -4,11 +4,13 @@ import App from '../App';
 import Profile from '../components/Profile'
 import Login from '../components/Login'
 import Home from '../components/Home'
+import Footer from '../components/Footer'
 
 const Root = () => { 
   return (
     <Router>
       <App/>   
+      
       <Switch>     
         <Route path="/login">
           <Login/>
@@ -20,6 +22,8 @@ const Root = () => {
           <Home/>
         </Route>
       </Switch>
+      
+      <Footer/>
     </Router>  
   )
 }
