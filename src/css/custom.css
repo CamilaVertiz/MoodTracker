@@ -20,18 +20,11 @@ code {
 /* blue_bayoux      #4F547D */
 
 /* Navbar */
-.navbar{
-   background-color: #7278B3;   
-   justify-content: normal;
-}
-.navbar-nav{  
-   flex-direction: row;
-}
-.navbar a{
+a{
    text-decoration: none;
    color: #ffffff;
 }
-.navbar a:hover{
+a:hover{
     color: #c0c0c0;
 }
 
