@@ -1,7 +1,9 @@
 language: node_js
-
 node_js:
-  - "12"
-
+- '12'
 script:
-    - npm run build
+- npm run test
+- npm run build
+deploy:
+  api_key:
+    secure: qY7W+xfn9/iQBFpmx3X8CP+OvmY+u5SPvd5I7nhezQ8ykQSrZdUSSz6XvqgmKR3jXZe4xt7g1X/E6khUnmxt221YAr0OPFSHv16niQwH/izkatGrxp4owWzy774L78znqHW1fTzbUiySqacnuuU00IBFzYQYPdLJ53JnXZ0ZzEFKEmJiMyNWMrY8vetzz/WJSnoj02woeo58W3dj98GIpV7s2Kf55p5uyVuS6cYfN0nGww2X6MKHMMtJ96KbAuLTtNccP9cuKFpHDtnhOXoYJxZK7yry0R7vv8OSjT6Sq9gRxwfHu4saBxNvSQtaiQxEQlHCKdfbQfWLp56YWCePfnLrHo1WMwGktpOvlkzthlbdAFEOxcbiwoItTK4SCchLu5AHa+503H8v5pz9L4lrKNJdQlCbu1mUmFlDAUSNTQYQ5cioHgDMN/ytC2p/PinmNSNFY9yFOHm8pZ+bloBIDm0mHYyx72BBuWk4zleDEB/8Eo5a0hyExJqbHdiPlA+irTT4MbsGBN7pj3GxDn53hm7U95KS/IajSOf47zYmPC/pju8v5HNuy148Umj2tCXu/7JjnS0k+lyhkMcZ1vzh/TIAGVxjjiwnyS+qw5/Buw7KTwScspX/i8hRfSux/J0LKY3QsUxVyG67pbT78a+Z91yLoMZIkqezhC0aPdZ4eYU=
