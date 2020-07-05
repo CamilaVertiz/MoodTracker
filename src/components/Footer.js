@@ -6,7 +6,7 @@ const Footer = () => {
         <div class="text-center py-2">
            <span>© 2020 Copyright</span>
             <br/>
-           <small> Made with ☕ & ❤️</small>      
+           <small> Made with <span>☕</span> & <span>❤️</span></small>      
         </div>
       </footer>
   );

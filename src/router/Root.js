@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import App from '../App';
 import Profile from '../components/Profile'
 import Login from '../components/Login'
-import Home from '../components/Home'
+import Dashboard from '../components/Dashboard'
 import Footer from '../components/Footer'
 
 const Root = () => { 
@@ -19,7 +19,7 @@ const Root = () => {
           <Profile/>
         </Route>              
         <Route path="/">          
-          <Home/>
+          <Dashboard/>
         </Route>
       </Switch>
       

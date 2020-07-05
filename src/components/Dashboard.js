@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Home = () => {
+const Dashboard = () => {
   return (
     <div class="container">
       <div class="row">
@@ -14,4 +14,4 @@ const Home = () => {
   );
 };
 
-export default Home
+export default Dashboard
