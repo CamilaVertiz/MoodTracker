@@ -1,30 +1,32 @@
-import React from 'react';
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
-import App from '../App';
+import React from 'react'
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
+import { ThemeProvider } from '@material-ui/core/styles'
+import theme from '../css/theme/theme'
+import NavBar from '../components/NavBar'
+import Dashboard from '../components/Dashboard'
 import Profile from '../components/Profile'
 import Login from '../components/Login'
-import Dashboard from '../components/Dashboard'
 import Footer from '../components/Footer'
 
-const Root = () => { 
+const Root = () => {
   return (
     <Router>
-      <App/>   
-      
-      <Switch>     
-        <Route path="/login">
-          <Login/>
-        </Route>
-        <Route path="/profile">
-          <Profile/>
-        </Route>              
-        <Route path="/">          
-          <Dashboard/>
-        </Route>
-      </Switch>
-      
-      <Footer/>
-    </Router>  
+      <ThemeProvider theme={theme}>
+        <NavBar />
+        <Switch>
+          <Route path="/login">
+            <Login />
+          </Route>
+          <Route path="/profile">
+            <Profile />
+          </Route>
+          <Route path="/">
+            <Dashboard />
+          </Route>
+        </Switch>
+        <Footer />
+      </ThemeProvider>
+    </Router>
   )
 }
 

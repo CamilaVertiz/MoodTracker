@@ -19,17 +19,7 @@ code {
 /* wild_blue_yonder #7278B3 */
 /* blue_bayoux      #4F547D */
 
-/* Navbar */
 a{
    text-decoration: none;
    color: #ffffff;
-}
-
-/* Footer */
-.footer{
-   color: #ffffff;
-   background-color: #4F547D;
-}
-.footer span{
-   font-weight: bold;
 }
