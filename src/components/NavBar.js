@@ -14,7 +14,7 @@ const useStyles = makeStyles((theme) => ({
     },
     menuButton: {
       marginRight: theme.spacing(2),        
-      color: theme.palette.primary.dark,
+      color: 'white',
     },
     title: {
       flexGrow: 1,
@@ -22,8 +22,8 @@ const useStyles = makeStyles((theme) => ({
     topNav: {
         backgroundColor: theme.palette.primary.light,
     },
-    dark: {
-        color: theme.palette.primary.dark,
+    white: {
+        color: 'white',
     },
   }));
 
@@ -37,7 +37,7 @@ const NavBar = () => {
         <MenuIcon />
         </IconButton>
         <Typography variant="h6" className={classes.title}>          
-             <Link className={classes.dark} to="/" >Mood Tracker </Link>
+             <Link className={classes.white} to="/" >Mood Tracker </Link>
         </Typography>
         <Link to="/login" >
             <Button className={classes.menuButton} >Login</Button>

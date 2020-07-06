@@ -6,6 +6,7 @@ import NavBar from '../components/NavBar'
 import Dashboard from '../components/Dashboard'
 import Profile from '../components/Profile'
 import Login from '../components/Login'
+import SignUp from '../components/SignUp'
 import Footer from '../components/Footer'
 
 const Root = () => {
@@ -14,6 +15,9 @@ const Root = () => {
       <ThemeProvider theme={theme}>
         <NavBar />
         <Switch>
+          <Route path="/signup">
+            <SignUp />
+          </Route>
           <Route path="/login">
             <Login />
           </Route>

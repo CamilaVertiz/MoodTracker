@@ -7,10 +7,11 @@ const useStyles = makeStyles((theme) => ({
     padding: theme.spacing(3, 2),
     textAlign: 'center',
     marginTop: 'auto',
-    backgroundColor: theme.palette.primary.dark,
+    backgroundColor: theme.palette.primary.main,
     position: 'fixed',
     bottom: 0,
     width: '100%',
+    color: 'white',
   },
 }));
 
