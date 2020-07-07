@@ -39,6 +39,9 @@ const NavBar = () => {
         <Typography variant="h6" className={classes.title}>          
              <Link className={classes.white} to="/" >Mood Tracker </Link>
         </Typography>
+        <Link to="/profile" >
+            <Button className={classes.menuButton} >Profile</Button>
+        </Link>
         <Link to="/login" >
             <Button className={classes.menuButton} >Login</Button>
         </Link>
