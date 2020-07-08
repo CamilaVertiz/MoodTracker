@@ -1,11 +1,13 @@
 ## Small Demo Project
 
 ## Dependecies
-    "material-ui"
-    "react"
-    "react-dom"
-    "react-router"
-    "react-router-dom"
+    cors
+    dotenv
+    express
+    mongoose
+    material-ui
+    react-router
+    react-router-dom
 
 ## To start
     1- npm install

@@ -39,6 +39,7 @@ const Root = () => {
           <Route path="/login">
             <Login />
           </Route>          
+          
           <PrivateRoute path="/profile" component={Profile}/>
           <PrivateRoute path="/" component={Dashboard}/>
         </Switch>
