@@ -48,10 +48,6 @@ const Login = () => {
   const history = useHistory();
   const [{ email, password }, setState] = useState(initialState);
 
-  const clearState = () => {
-    setState({ ...initialState });
-  };
-
   const onChange = e => {
     const { name, value } = e.target;
     setState(prevState => ({ ...prevState, [name]: value }));

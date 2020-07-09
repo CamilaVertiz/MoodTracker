@@ -1,5 +1,7 @@
-import React from 'react';
+import React, {useState} from 'react';
+import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useHistory } from "react-router-dom";
 import { makeStyles } from '@material-ui/core/styles';
 import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
@@ -33,8 +35,34 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const SignUp = () => {
+function postRegistration() {
+  return new Promise(resolve => {
+    setTimeout(resolve, 1000);
+  });
+}
+
+const initialState = {
+  username: '',
+  email: '',
+  password: '',
+};
+
+const SignUp = () => {  
   const classes = useStyles();
+  const history = useHistory();
+  const [{ username, email, password }, setState] = useState(initialState);
+
+  const onChange = e => {
+    const { name, value } = e.target;
+    setState(prevState => ({ ...prevState, [name]: value }));
+  };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    console.log(username, email, password);
+    axios.post('http://localhost:5000/users/add', user)
+       .then(history.push('/'));
+  };
 
   return (
     <Container component="main" maxWidth="xs">
@@ -46,19 +74,16 @@ const SignUp = () => {
         <Typography component="h1" variant="h5">
           Sign up
         </Typography>
-        <form className={classes.form} noValidate>
+        <form className={classes.form} onSubmit={handleSubmit}>
           <Grid container spacing={2}>
-            <Grid item xs={12} sm={6}>
-              <TextField autoComplete="fname" name="firstName" variant="outlined" required fullWidth label="First Name" autoFocus />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <TextField variant="outlined" required fullWidth label="Last Name" name="lastName" autoComplete="lname" />
+            <Grid item xs={12}>
+              <TextField variant="outlined" required fullWidth label="Username" value={username} name="username" onChange={onChange} autoFocus/>
             </Grid>
             <Grid item xs={12}>
-              <TextField variant="outlined" required fullWidth label="Email Address" name="email" autoComplete="email" />
+              <TextField variant="outlined" required fullWidth label="Email Address" value={email} name="email" onChange={onChange} />
             </Grid>
             <Grid item xs={12}>
-              <TextField variant="outlined" required fullWidth name="password" label="Password" type="password" autoComplete="current-password" />
+              <TextField variant="outlined" required fullWidth label="Password"  value={password} name="password" onChange={onChange} type="password"/>
             </Grid>
           </Grid>
           <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit} >
