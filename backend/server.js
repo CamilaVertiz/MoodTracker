@@ -1,4 +1,5 @@
 const usersRouter = require('./routes/users');
+const moodsRouter = require('./routes/moods');
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
@@ -22,6 +23,7 @@ connection.once('open', () => {
 
 //Routes
 app.use('/users', usersRouter);
+app.use('/moods', moodsRouter);
 
 app.listen(port, () => {
     console.log('Server running on port:' + port);
