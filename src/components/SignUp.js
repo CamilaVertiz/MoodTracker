@@ -35,12 +35,6 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-function postRegistration() {
-  return new Promise(resolve => {
-    setTimeout(resolve, 1000);
-  });
-}
-
 const initialState = {
   username: '',
   email: '',
