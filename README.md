@@ -1,5 +1,9 @@
 ## Small Demo Project
 
+## Environment
+    nodejs
+    nodemon 
+    
 ## Dependecies
     cors
     dotenv
@@ -8,8 +12,10 @@
     material-ui
     react-router
     react-router-dom
+    bcrypt
 
 ## To start
     0- create .env in /backend/
     1- npm install
 	2- npm run scriptl
+    3- nodemon server in /backend 
