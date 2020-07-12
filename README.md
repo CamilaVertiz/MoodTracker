@@ -13,6 +13,7 @@
     react-router
     react-router-dom
     bcrypt
+    jsonwebtoken
 
 ## To start
     0- create .env in /backend/

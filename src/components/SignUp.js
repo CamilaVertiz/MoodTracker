@@ -53,7 +53,6 @@ const SignUp = () => {
 
   const handleSubmit = e => {
     e.preventDefault();
-    console.log(username, email, password);
     axios.post('http://localhost:5000/users/register', { username, email, password })    
        //.then(history.push('/'));   
        .then(alert('esta vaina'));
@@ -72,13 +71,13 @@ const SignUp = () => {
         <form className={classes.form} onSubmit={handleSubmit}>
           <Grid container spacing={2}>
             <Grid item xs={12}>
-              <TextField variant="outlined" required fullWidth label="Username" value={username} name="username" onChange={onChange} autoFocus/>
+              <TextField variant="outlined" fullWidth label="Username" value={username} name="username" onChange={onChange} autoFocus/>
             </Grid>
             <Grid item xs={12}>
-              <TextField variant="outlined" required fullWidth label="Email Address" value={email} name="email" onChange={onChange} />
+              <TextField variant="outlined" fullWidth label="Email Address" value={email} name="email" onChange={onChange} />
             </Grid>
             <Grid item xs={12}>
-              <TextField variant="outlined" required fullWidth label="Password"  value={password} name="password" onChange={onChange} type="password"/>
+              <TextField variant="outlined" fullWidth label="Password"  value={password} name="password" onChange={onChange} type="password"/>
             </Grid>
           </Grid>
           <Button type="submit" fullWidth variant="contained" color="primary" className={classes.submit} >
