@@ -54,7 +54,7 @@ const SignUp = () => {
   const handleSubmit = e => {
     e.preventDefault();
     console.log(username, email, password);
-    axios.post('http://localhost:5000/users/add', { username, email, password })    
+    axios.post('http://localhost:5000/users/register', { username, email, password })    
        //.then(history.push('/'));   
        .then(alert('esta vaina'));
   };
