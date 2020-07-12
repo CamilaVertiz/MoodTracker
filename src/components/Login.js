@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import axios from 'axios';
 import { useHistory } from "react-router-dom";
 import { Link } from 'react-router-dom';
 import { makeStyles } from '@material-ui/core/styles';
@@ -55,7 +56,9 @@ const Login = () => {
 
   const handleSubmit = e => {
     e.preventDefault();
-    callApi().then(history.push('/profile'));
+    axios.post('http://localhost:5000/users/login', { email, password })    
+    //.then(history.push('/'));   
+    .then(alert('esta vaina'));
   };
 
   const classes = useStyles();

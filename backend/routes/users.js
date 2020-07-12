@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const bcrypt = require('bcrypt');  
 const jwt = require('jsonwebtoken');
+const auth = require('../middleware/auth');
 let User = require('../models/user.model');
 
 router.route('/').get((req, res) =>{
@@ -59,4 +60,12 @@ router.post('/login', async (req, res) =>{
     }
 });
 
+router.delete('/delete', auth,  async (req, res) =>{
+     try{
+         const deleteUser = await User.findByIdAndDelete(req.user);
+         return res.json({message: 'Goodbye!'});
+     }catch(err){
+          res.status(500).json({error: err.message});
+     }
+ });
 module.exports = router;
