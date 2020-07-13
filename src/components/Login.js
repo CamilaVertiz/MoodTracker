@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
+import Context from '../context/Context';
 import axios from 'axios';
 import { useHistory } from "react-router-dom";
 import { Link } from 'react-router-dom';
@@ -10,12 +11,6 @@ import Grid from '@material-ui/core/Grid';
 import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
 import Typography from '@material-ui/core/Typography';
 import Container from '@material-ui/core/Container';
-
-function callApi() {
-  return new Promise(resolve => {
-    setTimeout(resolve, 1000);
-  });
-}
 
 const initialState = {
   email: '',
@@ -46,6 +41,7 @@ const useStyles = makeStyles((theme) => ({
 }));  
 
 const Login = () => {
+  const { setUserData } = useContext(Context);
   const history = useHistory();
   const [{ email, password }, setState] = useState(initialState);
 
@@ -54,11 +50,15 @@ const Login = () => {
     setState(prevState => ({ ...prevState, [name]: value }));
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    axios.post('http://localhost:5000/users/login', { email, password })    
-    //.then(history.push('/'));   
-    .then(alert('esta vaina'));
+    const loginRes = await axios.post('http://localhost:5000/users/login', { email, password })    
+    setUserData({
+      token: loginRes.data.token,
+      user: loginRes.data.user,
+   });
+   localStorage.setItem('auth-token', loginRes.data.token);    
+   history.push('/');
   };
 
   const classes = useStyles();

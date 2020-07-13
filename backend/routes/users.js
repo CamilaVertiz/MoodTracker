@@ -4,10 +4,9 @@ const jwt = require('jsonwebtoken');
 const auth = require('../middleware/auth');
 let User = require('../models/user.model');
 
-router.route('/').get((req, res) =>{
-    User.find()
-        .then(users => res.json(users))
-        .catch(err => res.status(400).json('Error: ' + err));
+router.get('/', auth, async (req, res) =>{
+    const user = await User.findById(req.user);
+    res.json({id: user._id, username: user.username});
 });
 
 router.post('/register', async (req, res) =>{
@@ -54,7 +53,7 @@ router.post('/login', async (req, res) =>{
             return res.status(400).json({message: 'Invalid password.'});
 
         const token = jwt.sign({id: user._id}, process.env.JWT_TOKEN);
-        return res.json({token, user:{id: user._id, username: user.username, email: user.email},});
+        return res.json({token, user:{id: user._id, username: user.username},});
     }catch(err){
          res.status(500).json({error: err.message});
     }
@@ -63,9 +62,30 @@ router.post('/login', async (req, res) =>{
 router.delete('/delete', auth,  async (req, res) =>{
      try{
          const deleteUser = await User.findByIdAndDelete(req.user);
-         return res.json({message: 'Goodbye!'});
+         return res.json({message: 'Goodbye!', user: deleteUser});
      }catch(err){
           res.status(500).json({error: err.message});
      }
  });
+ 
+ router.post('/auth', auth,  async (req, res) =>{
+     try{
+          const token = req.header('x-auth-token');
+          if(!token)
+             return res.json(false);
+     
+          const verified = jwt.verify(token, process.env.JWT_TOKEN);   
+          if(!verified)
+              return res.json(false);
+          
+          const user = await User.findById(verified.id);
+          if(!user)
+              return res.json(false);
+
+          return res.json(true);          
+         }catch(err){
+             res.status(500).json({error: err.message});
+        }
+ });
+
 module.exports = router;

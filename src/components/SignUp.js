@@ -1,4 +1,5 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
+import Context from '../context/Context';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useHistory } from "react-router-dom";
@@ -42,6 +43,7 @@ const initialState = {
 };
 
 const SignUp = () => {  
+  const { setUserData } = useContext(Context);
   const classes = useStyles();
   const history = useHistory();
   const [{ username, email, password }, setState] = useState(initialState);
@@ -51,11 +53,16 @@ const SignUp = () => {
     setState(prevState => ({ ...prevState, [name]: value }));
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    axios.post('http://localhost:5000/users/register', { username, email, password })    
-       //.then(history.push('/'));   
-       .then(alert('esta vaina'));
+    axios.post('http://localhost:5000/users/register', { username, email, password });
+    const loginRes = await axios.post('http://localhost:5000/users/login', { email, password });
+    setUserData({
+       token: loginRes.data.token,
+       user: loginRes.data.user,
+    });
+    localStorage.setItem('auth-token', loginRes.data.token);    
+    history.push('/');
   };
 
   return (

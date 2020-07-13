@@ -1,6 +1,15 @@
-import React from 'react';
+import React, {useEffect, useContext} from 'react';
+import { useHistory } from 'react-router-dom';
+import Context from '../context/Context';
 
-const Dashboard = () => {
+const Dashboard = () => {	
+  const {userData} = useContext(Context);
+  const history = useHistory();
+
+  useEffect(() => {
+    if(!userData.user) history.push('/login');
+  }, [userData]);
+
   return (
     <div class="container">
       <div class="row">

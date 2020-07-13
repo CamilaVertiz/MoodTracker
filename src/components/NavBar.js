@@ -1,5 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, {useContext} from 'react';
+import { Link, useHistory } from 'react-router-dom';
+import Context from '../context/Context';
 import { makeStyles } from '@material-ui/core/styles';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';
@@ -28,6 +29,15 @@ const useStyles = makeStyles((theme) => ({
   }));
 
 const NavBar = () => {
+  const {userData, setUserData } = useContext(Context);  
+  const history = useHistory();
+  const logout = () =>{ setUserData({
+       token: undefined,
+       user: undefined,
+    });
+    localStorage.setItem('auth-token', '');  
+    history.push('/login')
+  };
   const classes = useStyles();
 
   return (
@@ -39,12 +49,24 @@ const NavBar = () => {
         <Typography variant="h6" className={classes.title}>          
              <Link className={classes.white} to="/" >Mood Tracker </Link>
         </Typography>
-        <Link to="/profile" >
-            <Button className={classes.menuButton} >Profile</Button>
-        </Link>
-        <Link to="/login" >
-            <Button className={classes.menuButton} >Login</Button>
-        </Link>
+        { userData.user ? (
+            <div>
+              <Link to="/profile" >
+                  <Button className={classes.menuButton} >Profile</Button>
+              </Link>    
+              <Button className={classes.menuButton} onClick={logout}>Log Out</Button>
+            </div>  
+          ) : (   
+            <div>                            
+              <Link to="/signup" >
+                  <Button className={classes.menuButton} >Register</Button>
+              </Link>   
+              <Link to="/login" >
+                  <Button className={classes.menuButton} >Login</Button>
+              </Link>
+            </div>   
+          )
+        }
     </Toolbar>
     </AppBar>
   );
