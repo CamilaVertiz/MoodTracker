@@ -4,12 +4,12 @@ import Context from '../context/Context';
 import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import { ThemeProvider } from '@material-ui/core/styles';
 import theme from '../css/theme/theme';
-import NavBar from '../components/NavBar';
-import Dashboard from '../components/Dashboard';
-import Profile from '../components/Profile';
-import Login from '../components/Login';
-import SignUp from '../components/SignUp';
-import Footer from '../components/Footer';
+import NavBar from '../components/layout/NavBar';
+import Footer from '../components/layout/Footer';
+import Dashboard from '../components/layout/Dashboard';
+import Profile from '../components/auth/Profile';
+import Login from '../components/auth/Login';
+import SignUp from '../components/auth/SignUp';
 
 const Root = () => {
   const [ userData, setUserData] = useState({

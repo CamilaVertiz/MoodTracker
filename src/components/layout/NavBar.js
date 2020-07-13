@@ -1,6 +1,6 @@
 import React, {useContext} from 'react';
 import { Link, useHistory } from 'react-router-dom';
-import Context from '../context/Context';
+import Context from '../../context/Context';
 import { makeStyles } from '@material-ui/core/styles';
 import AppBar from '@material-ui/core/AppBar';
 import Toolbar from '@material-ui/core/Toolbar';

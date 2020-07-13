@@ -1,6 +1,6 @@
 import React, {useEffect, useContext} from 'react';
 import { useHistory } from 'react-router-dom';
-import Context from '../context/Context';
+import Context from '../../context/Context';
 
 const Profile = () => {
 	const {userData} = useContext(Context);
