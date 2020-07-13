@@ -19,4 +19,5 @@
     0- create .env in /backend/
     1- npm install
 	2- npm run scriptl
-    3- nodemon server in /backend 
+    3- npm install in /backend 
+    4- nodemon server in /backend 
