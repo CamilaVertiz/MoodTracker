@@ -23,3 +23,16 @@ a{
    text-decoration: none;
    color: #ffffff;
 }
+
+.errorMessage{
+    margin: 25px 25px 0px;
+    background: #ffc2c2;
+    padding: 15px;
+    border-radius: 8px;
+    color: #625656;
+}
+
+.errorMessage button{
+    background: none;
+    border: none;
+}
