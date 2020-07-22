@@ -7,7 +7,6 @@ const Error = ({message, clearError}) =>{
             <span> {message} </span>
             <button onClick={clearError}>✕</button>
         </div>
-
     );
 }
 
