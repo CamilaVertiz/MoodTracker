@@ -1,12 +1,12 @@
 ## Small Demo Project
 
-## Dependecies
-    "material-ui"
-    "react"
-    "react-dom"
-    "react-router"
-    "react-router-dom"
+## Dependencies
+    react
+    react-dom
+    react-router-dom
 
-## To start
-    1- npm install
-	2- npm run scriptl
+## Install
+    nvm install
+    nvm use
+    npm install
+    npm run dev

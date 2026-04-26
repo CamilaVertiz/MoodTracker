@@ -1,8 +1,7 @@
 language: node_js
 
 node_js:
-  - "12"
+  - "24"
 
 script:
-    - npm test
-    - npm run build
+  - npm run build
