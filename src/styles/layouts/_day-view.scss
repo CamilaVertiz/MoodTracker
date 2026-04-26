@@ -1,0 +1,46 @@
+// =============================================================================
+// Day View Layout — MoodTracker
+// =============================================================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.day-view {
+  min-height: 100vh;
+  background: $gradient-auth;
+
+  &__content {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: $spacing-6;
+  }
+
+  &__back-btn {
+    @include button-ghost;
+    margin-bottom: $spacing-4;
+    padding: $spacing-2 0;
+    color: $color-muted-foreground;
+
+    @include flex-center;
+    gap: $spacing-2;
+
+    &:hover {
+      color: $color-foreground;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__date-heading {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-6;
+  }
+
+  &__entries {
+    @include flex-col;
+    gap: $spacing-6;
+  }
+}

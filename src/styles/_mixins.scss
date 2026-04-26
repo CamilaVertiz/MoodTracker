@@ -1,0 +1,219 @@
+// =============================================================================
+// Mixins — MoodTracker
+// =============================================================================
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// Flexbox
+// -----------------------------------------------------------------------------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// -----------------------------------------------------------------------------
+// Grid
+// -----------------------------------------------------------------------------
+@mixin grid-cols($cols, $gap: $spacing-4) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}
+
+// -----------------------------------------------------------------------------
+// Card pattern (from design: bg-white rounded-2xl shadow-sm p-6)
+// -----------------------------------------------------------------------------
+@mixin card($padding: $spacing-6) {
+  background-color: $color-card;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-sm;
+  padding: $padding;
+}
+
+// -----------------------------------------------------------------------------
+// Button variants
+// -----------------------------------------------------------------------------
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-xl;
+  transition: all $transition-base;
+  cursor: pointer;
+  border: none;
+  outline: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $color-primary;
+  color: $color-primary-foreground;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.3);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background-color: $color-secondary;
+  color: $color-secondary-foreground;
+
+  &:hover:not(:disabled) {
+    background-color: $color-gray-200;
+  }
+}
+
+@mixin button-ghost {
+  @include button-base;
+  background-color: transparent;
+  color: $color-foreground;
+
+  &:hover:not(:disabled) {
+    background-color: $color-gray-100;
+  }
+}
+
+@mixin button-destructive {
+  @include button-base;
+  background-color: $color-destructive;
+  color: $color-destructive-foreground;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Input pattern (from design: bg-[#FAFAFA] border border-gray-200 rounded-xl)
+// -----------------------------------------------------------------------------
+@mixin input-base {
+  width: 100%;
+  background-color: $color-input-background;
+  border: 1px solid $color-gray-200;
+  border-radius: $radius-xl;
+  padding: $spacing-3 $spacing-4;
+  font-size: $font-size-base;
+  color: $color-foreground;
+  transition: all $transition-base;
+  outline: none;
+
+  &::placeholder {
+    color: $color-gray-400;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.3);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Textarea
+// -----------------------------------------------------------------------------
+@mixin textarea-base {
+  @include input-base;
+  resize: vertical;
+  min-height: 80px;
+}
+
+// -----------------------------------------------------------------------------
+// Emotion pill/chip (from design)
+// -----------------------------------------------------------------------------
+@mixin emotion-pill($bg-color: $color-gray-100) {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all $transition-fast;
+  background-color: rgba($bg-color, 0.15);
+  color: $color-foreground;
+
+  &:hover {
+    background-color: rgba($bg-color, 0.25);
+  }
+
+  &.selected {
+    background-color: $bg-color;
+    color: white;
+    border-color: $bg-color;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Gradient background (auth pages)
+// -----------------------------------------------------------------------------
+@mixin auth-gradient {
+  background: $gradient-auth;
+  min-height: 100vh;
+}
+
+// -----------------------------------------------------------------------------
+// Dot indicator (for calendar emotion dots)
+// -----------------------------------------------------------------------------
+@mixin emotion-dot($size: 8px, $color: $color-primary) {
+  width: $size;
+  height: $size;
+  border-radius: $radius-full;
+  background-color: $color;
+  display: inline-block;
+}
+
+// -----------------------------------------------------------------------------
+// Truncate text
+// -----------------------------------------------------------------------------
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// -----------------------------------------------------------------------------
+// Screen reader only
+// -----------------------------------------------------------------------------
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

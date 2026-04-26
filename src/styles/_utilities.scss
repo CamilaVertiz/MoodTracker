@@ -1,0 +1,155 @@
+// =============================================================================
+// Utility Classes — MoodTracker
+// =============================================================================
+@use 'variables' as *;
+@use 'breakpoints' as *;
+@use 'mixins' as *;
+
+// -----------------------------------------------------------------------------
+// Loading screen
+// -----------------------------------------------------------------------------
+.loading-screen {
+  @include flex-center;
+  min-height: 100vh;
+}
+
+// -----------------------------------------------------------------------------
+// Display
+// -----------------------------------------------------------------------------
+.d-flex {
+  display: flex;
+}
+
+.d-grid {
+  display: grid;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-inline {
+  display: inline;
+}
+
+.d-inline-flex {
+  display: inline-flex;
+}
+
+.d-none {
+  display: none;
+}
+
+// -----------------------------------------------------------------------------
+// Flex
+// -----------------------------------------------------------------------------
+.align-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.gap-2 {
+  gap: $spacing-2;
+}
+
+.gap-3 {
+  gap: $spacing-3;
+}
+
+.gap-4 {
+  gap: $spacing-4;
+}
+
+// -----------------------------------------------------------------------------
+// Spacing
+// -----------------------------------------------------------------------------
+.mt-2 {
+  margin-top: $spacing-2;
+}
+
+.mt-4 {
+  margin-top: $spacing-4;
+}
+
+.mb-2 {
+  margin-bottom: $spacing-2;
+}
+
+.mb-4 {
+  margin-bottom: $spacing-4;
+}
+
+.p-4 {
+  padding: $spacing-4;
+}
+
+.p-6 {
+  padding: $spacing-6;
+}
+
+// -----------------------------------------------------------------------------
+// Text
+// -----------------------------------------------------------------------------
+.text-center {
+  text-align: center;
+}
+
+.text-sm {
+  font-size: $font-size-sm;
+}
+
+.text-muted {
+  color: $color-muted-foreground;
+}
+
+.font-medium {
+  font-weight: $font-weight-medium;
+}
+
+.font-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+// -----------------------------------------------------------------------------
+// Width
+// -----------------------------------------------------------------------------
+.w-full {
+  width: 100%;
+}
+
+// -----------------------------------------------------------------------------
+// Visibility
+// -----------------------------------------------------------------------------
+.sr-only {
+  @include sr-only;
+}
+
+// -----------------------------------------------------------------------------
+// Responsive visibility
+// -----------------------------------------------------------------------------
+@include respond-below('sm') {
+  .hidden-sm {
+    display: none;
+  }
+}
+
+@include respond-to('sm') {
+  .hidden-sm-up {
+    display: none;
+  }
+}

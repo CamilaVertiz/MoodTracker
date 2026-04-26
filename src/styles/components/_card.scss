@@ -1,0 +1,33 @@
+// =============================================================================
+// Card Component — MoodTracker
+// =============================================================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.card {
+  @include card;
+
+  &__header {
+    margin-bottom: $spacing-4;
+
+    h2,
+    h3 {
+      margin: 0;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-foreground;
+  }
+
+  &__content {
+    // Container for spacing
+  }
+
+  &--flat {
+    box-shadow: none;
+    border: 1px solid $color-border;
+  }
+}

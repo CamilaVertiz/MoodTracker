@@ -1,0 +1,31 @@
+// =============================================================================
+// Main Entry Point — MoodTracker SCSS
+// =============================================================================
+// This file loads all partials using @use (Sass module system).
+// No Tailwind, Radix, MUI, or shadcn references.
+// =============================================================================
+
+// Foundation
+@use 'variables';
+@use 'breakpoints';
+@use 'mixins';
+@use 'reset';
+@use 'base';
+@use 'animations';
+@use 'utilities';
+
+// Components
+@use 'components/button';
+@use 'components/card';
+@use 'components/input';
+@use 'components/badge';
+@use 'components/calendar';
+@use 'components/navbar';
+@use 'components/emotion-picker';
+@use 'components/entry-list';
+@use 'components/entry-form';
+
+// Layouts
+@use 'layouts/auth';
+@use 'layouts/dashboard';
+@use 'layouts/day-view';

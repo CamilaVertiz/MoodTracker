@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  emotions     Emotion[]
+  entries      Entry[]
+}
+
+model Emotion {
+  id        Int      @id @default(autoincrement())
+  name      String
+  color     String?
+  isCustom  Boolean  @default(false)
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entries   Entry[]
+
+  @@unique([userId, name])
+}
+
+model Entry {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  emotionId  Int
+  note       String?  @db.Text
+  occurredAt DateTime
+  createdAt  DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emotion Emotion @relation(fields: [emotionId], references: [id])
+
+  @@index([userId, occurredAt])
+}

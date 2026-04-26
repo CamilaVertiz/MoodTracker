@@ -1,0 +1,72 @@
+// =============================================================================
+// Auth Layout — MoodTracker (Login / Register pages)
+// =============================================================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.auth-page {
+  @include auth-gradient;
+  @include flex-center;
+  padding: $spacing-4;
+
+  &__card {
+    @include card($spacing-8);
+    width: 100%;
+    max-width: 28rem;
+    animation: fadeIn 300ms ease;
+  }
+
+  &__logo {
+    @include flex-center;
+    margin-bottom: $spacing-6;
+
+    &-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-xl;
+      background: $gradient-logo;
+      @include flex-center;
+      font-size: $font-size-2xl;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-semibold;
+    text-align: center;
+    margin-bottom: $spacing-2;
+  }
+
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $color-muted-foreground;
+    text-align: center;
+    margin-bottom: $spacing-6;
+  }
+
+  &__form {
+    @include flex-col;
+    gap: $spacing-4;
+  }
+
+  &__error {
+    background-color: rgba($color-destructive, 0.1);
+    color: $color-destructive;
+    padding: $spacing-3;
+    border-radius: $radius-lg;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: $spacing-6;
+    font-size: $font-size-sm;
+    color: $color-muted-foreground;
+
+    a {
+      color: $color-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+}

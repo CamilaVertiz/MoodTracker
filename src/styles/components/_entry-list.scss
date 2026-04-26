@@ -1,0 +1,91 @@
+// =============================================================================
+// Entry List Component — MoodTracker
+// =============================================================================
+@use '../variables' as *;
+@use '../breakpoints' as *;
+@use '../mixins' as *;
+
+.entry-list {
+  &__item {
+    @include card($spacing-4);
+    margin-bottom: $spacing-3;
+    transition: all $transition-fast;
+
+    &:hover .entry-list__delete-btn {
+      opacity: 1;
+    }
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-1;
+  }
+
+  &__emotion-info {
+    @include flex-center;
+    gap: $spacing-2;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+    flex-shrink: 0;
+  }
+
+  &__emotion-name {
+    font-weight: $font-weight-medium;
+    font-size: $font-size-base;
+  }
+
+  &__time {
+    font-size: $font-size-sm;
+    color: $color-muted-foreground;
+  }
+
+  &__note {
+    font-size: $font-size-sm;
+    color: $color-muted-foreground;
+    margin-top: $spacing-1;
+    padding-left: calc(10px + $spacing-2); // align with emotion name (dot + gap)
+  }
+
+  &__delete-btn {
+    opacity: 0;
+    @include button-ghost;
+    padding: $spacing-1;
+    width: 32px;
+    height: 32px;
+    color: $color-muted-foreground;
+
+    &:hover {
+      color: $color-destructive;
+      background-color: rgba($color-destructive, 0.1);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    @include respond-below('md') {
+      opacity: 1;
+    }
+  }
+
+  &__empty {
+    @include flex-col-center;
+    padding: $spacing-8;
+    text-align: center;
+    color: $color-muted-foreground;
+
+    &-icon {
+      font-size: 3rem;
+      margin-bottom: $spacing-3;
+    }
+
+    &-text {
+      font-size: $font-size-base;
+    }
+  }
+}

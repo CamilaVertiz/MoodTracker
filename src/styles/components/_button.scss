@@ -1,0 +1,44 @@
+// =============================================================================
+// Button Component — MoodTracker
+// =============================================================================
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.btn {
+  @include button-base;
+  padding: $spacing-3 $spacing-5;
+  font-size: $font-size-base;
+
+  &--primary {
+    @include button-primary;
+  }
+
+  &--secondary {
+    @include button-secondary;
+  }
+
+  &--ghost {
+    @include button-ghost;
+  }
+
+  &--destructive {
+    @include button-destructive;
+  }
+
+  &--sm {
+    padding: $spacing-2 $spacing-3;
+    font-size: $font-size-sm;
+  }
+
+  &--lg {
+    padding: $spacing-4 $spacing-6;
+    font-size: $font-size-lg;
+  }
+
+  &--icon {
+    padding: $spacing-2;
+    border-radius: $radius-lg;
+    width: 40px;
+    height: 40px;
+  }
+}
